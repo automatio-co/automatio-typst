@@ -20,7 +20,7 @@ run; check "two of six fail, and the script says so" "[ $? = 1 ] && grep '4 answ
 run; check "answers are not asked again" "grep -c '^automatio: question' out.txt | grep -x 2"
 typst compile --root .. test.typ test.pdf; check "compiles with answers" "[ $? = 0 ]"
 typst compile --root .. --ppi 90 test.typ test.png
-if command -v pdftotext > /dev/null; then
+if pdftotext -v 2>&1 | grep -qi poppler; then  # the pdftotext of Git for Windows prints other characters
   pdftotext -layout test.pdf
   check "the answer" "grep -F 'Zur Brücke' test.txt && grep -F 'opens at 9 €.' test.txt"
   check "the sources" "grep -F 'https://example.org/a_b?c=%C3%A9, https://example.com/, ' test.txt && grep -F '(2 sources' test.txt"
