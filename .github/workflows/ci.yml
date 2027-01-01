@@ -3,7 +3,6 @@ on: { push: { branches: [main], paths-ignore: ["docs/**", "**.md"] }, pull_reque
 permissions: { contents: read }
 jobs:
   test:
-    continue-on-error: true
     timeout-minutes: 15
     strategy:
       fail-fast: false

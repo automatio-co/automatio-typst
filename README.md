@@ -9,7 +9,7 @@ wrong: look at the sources before you print.
 
 ![A page with a sentence about the Danube Commission with a footnote, and bars for the five longest rivers of Europe](docs/example.png)
 
-```typ
+```typ no-run
 #import "@preview/automatio:1.0.0": automatio
 #let (ask, ask-table, ask-rows) = automatio(json("automatio.json"))
 
@@ -74,7 +74,7 @@ for all of them.
 `columns` is an array of names, with units where they matter. `source: true` puts the addresses and the day in a footnote.
 A function does it your way:
 
-```typ
+```typ no-run
 #import "@preview/automatio:1.0.0": automatio
 #let (ask,) = automatio(json("automatio.json"), source: (sources, day) => [ (#link(sources.first())[source], #day)])
 
