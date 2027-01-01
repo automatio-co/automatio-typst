@@ -1,0 +1,23 @@
+name: CI
+on: { push: { branches: [main], paths-ignore: ["docs/**", "**.md"] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    continue-on-error: true
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        typst: ["0.13.0", "0.15.1"]
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with: { typst-version: "${{ matrix.typst }}" }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -qq -y poppler-utils
+      - run: bash test/run.sh "$RUNNER_TEMP/work"
+      - if: always()
+        run: cd "$RUNNER_TEMP/work/test" && tail -n 30 out.txt wrong.txt stand_in.log; cat test.txt || true
